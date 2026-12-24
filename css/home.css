@@ -1,0 +1,107 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0 16px;
+  background: #ffffff;
+}
+
+/* "FAMILIAR" pinned to the top (opens About), "FACES" to the bottom (opens Submission) */
+.title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(14px, 3vmin, 24px);
+  font-weight: 500;
+}
+
+.title a {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: #111111;
+  text-decoration: none;
+  z-index: 1; /* stays in front of the clouds */
+}
+
+.title-top {
+  top: clamp(16px, 4vmin, 40px);
+}
+
+.title-bottom {
+  bottom: clamp(16px, 4vmin, 40px);
+}
+
+/* Hover swap: FAMILIAR -> ABOUT, FACES -> SUBMISSION.
+   Both words share one spot, so the link keeps the width of the longer word
+   and the text doesn't jump or flicker when it swaps. */
+.title a {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.title .word,
+.title .hover {
+  grid-area: 1 / 1;
+}
+
+.title .hover {
+  visibility: hidden;
+}
+
+.title a:hover .word,
+.title a:focus-visible .word {
+  visibility: hidden;
+}
+
+.title a:hover .hover,
+.title a:focus-visible .hover {
+  visibility: visible;
+}
+
+.row {
+  position: relative;
+  z-index: 1; /* in front of the clouds */
+  display: flex;
+  gap: clamp(8px, 3vmin, 32px);
+}
+
+.box {
+  width: clamp(40px, 16vmin, 180px);
+  aspect-ratio: 1 / 1;
+  display: block;
+  overflow: hidden;
+}
+
+.box img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Clouds fill the whole page, behind the titles and the four images.
+   z-index 0 keeps every cloud below them; the sky ignores clicks so the links still work. */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sky img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}

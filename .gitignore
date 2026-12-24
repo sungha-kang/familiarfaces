@@ -1,0 +1,7 @@
+.DS_Store
+.vscode/
+.Rhistory
+
+# Never publish original photos
+*originals*/
+*original*.*

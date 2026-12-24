@@ -1,0 +1,48 @@
+/* Shared buttons used on collection, article, About and Submission pages:
+   "← Back" (top-left, scrolls with the page) and "↑ Top" (bottom-right, shown by js/to-top.js). */
+
+.back,
+.to-top {
+  z-index: 10;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(14px, 2.4vmin, 18px);
+  line-height: 1.4;
+  color: #111111;
+  text-decoration: none;
+  background: none;
+  padding: 0;
+}
+
+/* Distance of both buttons from the screen edges */
+:root {
+  --nav-edge: clamp(16px, 4vmin, 40px);
+}
+
+/* Sits at the top of the page and scrolls away with it, so it never covers content */
+.back {
+  position: absolute;
+  top: var(--nav-edge);
+  left: var(--nav-edge);
+}
+
+/* Stays in the corner, but only appears at the end of the page */
+.to-top {
+  position: fixed;
+  right: var(--nav-edge);
+  bottom: var(--nav-edge);
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back:hover,
+.to-top:hover {
+  text-decoration: underline;
+}

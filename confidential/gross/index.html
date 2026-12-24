@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GROSS</title>
+        <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+        <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+
+        <link rel="stylesheet" href="../../css/essay.css">
+        <link rel="stylesheet" href="../../css/nav.css">
+        <style>
+            /* Full screen width strip between the last paragraph and the author */
+            .tp-lane {
+                --roll: clamp(72px, 14vmin, 120px);
+                position: relative;
+                width: 100vw;
+                margin-left: calc(50% - 50vw);
+                height: clamp(220px, 40vh, 360px);
+                margin-top: clamp(48px, 8vmin, 96px);
+                overflow: hidden;
+            }
+            /* Left to right and back */
+            .tp-travel {
+                position: absolute;
+                left: 0;
+                top: 0;
+                height: 100%;
+                animation: tp-across 9s ease-in-out infinite alternate;
+            }
+            /* Up and down while it travels */
+            .tp-roll {
+                display: block;
+                width: var(--roll);
+                height: auto;
+                mix-blend-mode: multiply; /* its white background disappears into the page */
+                animation: tp-bob 1.4s ease-in-out infinite alternate;
+            }
+            @keyframes tp-across {
+                from { transform: translateX(0); }
+                to   { transform: translateX(calc(100vw - var(--roll))); }
+            }
+            @keyframes tp-bob {
+                from { transform: translateY(0); }
+                to   { transform: translateY(calc(clamp(220px, 40vh, 360px) - var(--roll) * 1.06)); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .tp-travel, .tp-roll { animation: none; }
+                .tp-travel { left: 50%; transform: translateX(-50%); }
+            }
+            /* The full width strip never adds a sideways scrollbar */
+            body { overflow-x: hidden; overflow-x: clip; } /* hidden: older Safari */
+            /* Author sits further down the page */
+            .author { margin-top: clamp(120px, 20vmin, 200px); }
+        </style>
+    </head>
+
+<body data-slug="gross">
+
+    <!-- Goes to this article's collection -->
+    <a class="back" href="../">← Back</a>
+    
+    <div class = "page-layout">
+
+        <main class="essay">
+
+            <!-- TITLE: scaled to the article width by essay.js -->
+            <h1 class="essay-title">GROSS</h1>
+
+
+            <!-- ARTICLE & IMAGE -->
+            <article id="essay-content" data-md="article.md" data-to-top-end></article>
+
+            <!-- Toilet paper roll that bobs up and down as it travels across the screen -->
+            <div class="tp-lane" aria-hidden="true">
+                <div class="tp-travel">
+                    <img class="tp-roll" src="media/toilet-paper.png" alt="">
+                </div>
+            </div>
+
+            <!-- Author name + picture are added here by js/article.js (not for anonymous articles) -->
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="../../js/essay.js"></script>
+    <script src="../../js/catalog.js"></script>
+    <script src="../../js/article.js"></script>
+    <script src="../../js/to-top.js"></script>
+    <script src="../../js/tab-icon.js"></script>
+</body>
+</html>

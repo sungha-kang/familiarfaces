@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAMILIAR FACES</title>
+  <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+  <!-- One box per collection, from most to least revealed identity -->
+  <!-- On hover each word swaps to the page it opens -->
+  <h1 class="title">
+    <a class="title-top" href="../about/"><span class="word">FAMILIAR</span><span class="hover">ABOUT</span></a>
+    <a class="title-bottom" href="../submission/"><span class="word">FACES</span><span class="hover">SUBMISSION</span></a>
+  </h1>
+
+  <!-- Floating clouds of blurred splash photos, filling the whole page behind everything else -->
+  <div class="sky" aria-hidden="true"></div>
+
+  <nav class="row">
+    <a class="box" href="../named/"><img src="../assets/home/h1.png" alt="Real name"></a>
+    <a class="box" href="../pen-named/"><img src="../assets/home/h2.png" alt="Pen name, credited"></a>
+    <a class="box" href="../confidential/"><img src="../assets/home/h3.png" alt="Pen name, known to the editor"></a>
+    <a class="box" href="../anonymous/"><img src="../assets/home/h4.png" alt="Anonymous"></a>
+  </nav>
+
+  <script src="../js/clouds.js"></script>
+  <script src="../js/tab-icon.js"></script>
+</body>
+</html>

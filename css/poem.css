@@ -1,0 +1,42 @@
+/* Poem pages (e.g. named/older-days/index.html).
+   Load after css/essay.css: it keeps the shared article styles and changes these for poems. */
+
+/* Title shows as typed ("Older Days"), not in capitals,
+   with more room between it and the poem (also on phones) */
+.essay-title {
+  text-transform: none;
+  margin-bottom: clamp(64px, 12vmin, 112px);
+  /* Room for the tails of lowercase letters (y, g, p): the shared title is
+     sized tightly for capitals and hides anything below its box */
+  padding-bottom: 0.22em;
+}
+
+/* Poem lines are centered; the author block below stays left-aligned */
+#essay-content {
+  text-align: center;
+}
+
+/* Photo after the poem, with the same space above it (from the last line)
+   and below it (to the author): half a screen each. Together with the photo
+   that is more than a screen, so the last line and the author are never on
+   screen together. lvh on phones: the tallest screen height, browser bars hidden. */
+.poem-photo {
+  margin-top: 50vh;
+  margin-top: 50lvh;
+}
+
+.poem-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.author {
+  margin-top: 50vh;
+  margin-top: 50lvh;
+}
+
+/* The page ends at the author: no long blank space after it, just room for "↑ Top" */
+.essay {
+  padding-bottom: clamp(72px, 14vmin, 120px);
+}

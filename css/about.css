@@ -1,0 +1,186 @@
+/* Text pages: About (about/) and Submission (submission/). */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  /* top padding leaves room for the Back button */
+  padding: clamp(64px, 12vmin, 120px) clamp(24px, 6vw, 96px) clamp(48px, 10vmin, 96px);
+  color: #111111;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* One narrow column of text */
+.page {
+  width: 100%;
+  max-width: 600px;
+  font-size: clamp(15px, 2vmin, 17px);
+  line-height: 1.6;
+}
+
+.page h1 {
+  font-size: clamp(14px, 3vmin, 24px);   /* same as FAMILIAR / FACES on the homepage */
+  font-weight: 500;
+  margin-bottom: 2em;
+}
+
+.page p + p,
+.page ol + p,
+.page .credits {
+  margin-top: 1.2em;
+}
+
+/* The four ways to submit: homepage image on the left, text on the right */
+.ways {
+  list-style: none;
+  margin-top: 1.6em;
+}
+
+.ways li {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(16px, 3vmin, 24px);
+}
+
+.ways li + li {
+  margin-top: 1.6em;
+}
+
+/* Type name above each description: NAMED AUTHOR, PEN-NAMED AUTHOR, ... */
+.way-name {
+  font-size: inherit;
+  font-weight: 500;
+  margin-bottom: 0.2em;
+}
+
+/* Each title opens that type's submission form */
+.way-name a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.way-name a:hover {
+  opacity: 0.6;
+}
+
+.thumb {
+  flex: none;
+  display: block;
+  width: clamp(56px, 10vmin, 88px);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Small aside under a list item */
+.page .note {
+  margin-top: 0.4em;
+  font-size: 0.9em;
+  opacity: 0.6;
+}
+
+.submit {
+  display: block;
+  width: fit-content;
+  margin-top: 2.5em;
+  color: #111111;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.submit:hover {
+  text-decoration: underline;
+}
+
+
+/* Questions form (questions/) */
+.ask {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2em;
+}
+
+.ask label {
+  font-size: 0.9em;
+  opacity: 0.6;
+  margin-bottom: 0.3em;
+}
+
+.ask input,
+.ask textarea {
+  font: inherit;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #111111;
+  border-radius: 0;
+  padding: 0.5em 0.6em;
+  margin-bottom: 1em;
+  width: 100%;
+}
+
+.ask textarea {
+  resize: vertical;
+}
+
+.ask input:focus,
+.ask textarea:focus {
+  outline: 2px solid #111111;
+  outline-offset: -1px;
+}
+
+.ask button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 500;
+  color: #111111;
+  background: none;
+  border: 1px solid #111111;
+  padding: 0.4em 0.9em;
+  cursor: pointer;
+}
+
+.ask button:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.ask button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Hidden spam trap */
+.ask .trap {
+  display: none;
+}
+
+.ask-status {
+  margin-top: 0.8em;
+  font-size: 0.9em;
+}
+
+.ask-status:empty {
+  display: none;
+}
+
+.page .mail {
+  margin-top: 1.6em;
+}
+
+.mail a {
+  color: inherit;
+}
